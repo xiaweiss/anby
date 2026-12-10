@@ -424,8 +424,18 @@ const attrName = (d: Data) => {
 
 const attrValue = (d: Data) => {
   const value = decodeHTML(d.input.slice(d.start, d.index))
+
   // 如果是数字，则转为数字类型（alt除外）
-  d.tag!.attrs![d.attrName] = (d.attrName !== 'alt' && isValidNumber(value)) ? Number(value) : value
+  if (isValidNumber(value) && d.attrName !== 'alt') {
+    d.tag!.attrs![d.attrName] = Number(value)
+
+  // 如果是 "true"，则转为布尔值（alt除外）
+  } else if (value === 'true' && d.attrName !== 'alt') {
+    d.tag!.attrs![d.attrName] = true
+
+  } else {
+    d.tag!.attrs![d.attrName] = value
+  }
 }
 
 const elementStart = (d: Data, gt?: boolean) => {
