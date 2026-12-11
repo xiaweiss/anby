@@ -388,16 +388,37 @@ test(`标签属性带数字 <p a="123" b="-123' c='123.45' d='123.' e=".45">123<
   })
 })
 
-test(`标签属性带布尔值 <p a="true" b=true c="True" d="false">123</p>`, () => {
-  expect(parseHTML(`<p a="true" b=true c="True" d="false">123</p>`).doc).toEqual({
+test(`标签属性带布尔值 true <p a="true" b=true c='true' d="True" alt="true">123</p>`, () => {
+  expect(parseHTML(`<p a="true" b=true c='true' d="True" alt="true">123</p>`).doc).toEqual({
     type: 'doc',
     content: [{
       type: 'p',
       attrs: {
         a: true,
         b: true,
-        c: 'True',
-        d: 'false'
+        c: true,
+        d: 'True',
+        alt: 'true'
+      },
+      content: [{
+        type: 'text',
+        text: '123'
+      }]
+    }]
+  })
+})
+
+test(`标签属性带布尔值 false <p a="false" b=false c='false' d="False" alt="false">123</p>`, () => {
+  expect(parseHTML(`<p a="false" b=false c='false' d="False" alt="false">123</p>`).doc).toEqual({
+    type: 'doc',
+    content: [{
+      type: 'p',
+      attrs: {
+        a: false,
+        b: false,
+        c: false,
+        d: 'False',
+        alt: 'false'
       },
       content: [{
         type: 'text',
