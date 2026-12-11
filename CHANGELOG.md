@@ -1,3 +1,7 @@
+## <small>0.1.4 (2026-12-11)</small>
+
+* chore: 如果属性值是 "false"，则转为布尔值（alt除外） ([ac7b42d](https://github.com/xiaweiss/anby/commit/ac7b42d))
+
 ## <small>0.1.3 (2026-12-10)</small>
 
 * chore: 如果属性值是 "true"，则转为布尔值（alt除外） ([e1a852d](https://github.com/xiaweiss/anby/commit/e1a852d))

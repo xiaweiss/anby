@@ -433,6 +433,10 @@ const attrValue = (d: Data) => {
   } else if (value === 'true' && d.attrName !== 'alt') {
     d.tag!.attrs![d.attrName] = true
 
+  // 如果是 "false"，则转为布尔值（alt除外）
+  } else if (value === 'false' && d.attrName !== 'alt') {
+    d.tag!.attrs![d.attrName] = false
+
   } else {
     d.tag!.attrs![d.attrName] = value
   }
